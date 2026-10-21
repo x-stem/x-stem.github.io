@@ -95,10 +95,10 @@ html {
 .alumni-marquee-track {
     display: flex;
     align-items: center;
-    gap: 52px;
+    gap: 28px;
     width: max-content;
-    padding: 8px 26px;
-    animation: marquee-scroll 35s linear infinite;
+    padding: 10px 20px;
+    animation: marquee-scroll 45s linear infinite;
 }
 
 .alumni-marquee-track:hover {
@@ -110,34 +110,47 @@ html {
     100% { transform: translateX(-50%); }
 }
 
-.alogo {
-    font-family: var(--font-heading);
-    font-size: 1.35rem;
-    font-weight: 400;
-    font-style: italic;
-    white-space: nowrap;
+.alumni-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     flex-shrink: 0;
-    opacity: 0.65;
-    transition: opacity 0.25s ease;
+    padding: 8px 18px 8px 12px;
+    border-radius: 9999px;
+    background: #f8faf9;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
     cursor: default;
-    letter-spacing: -0.3px;
 }
 
-.alogo:hover { opacity: 1; }
+.alumni-item:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: rgba(27, 67, 50, 0.25);
+    box-shadow: 0 6px 16px rgba(27, 67, 50, 0.1);
+}
 
-.alogo.upenn      { color: #011F5B; }
-.alogo.cmu        { color: #C41230; }
-.alogo.cornell    { color: #B31B1B; }
-.alogo.uchicago   { color: #800000; }
-.alogo.gatech     { color: #B3A369; }
-.alogo.utaustin   { color: #BF5700; }
-.alogo.michigan   { color: #00274C; }
-.alogo.northeastern { color: #C8102E; }
-.alogo.uiuc       { color: #13294B; }
-.alogo.ucla       { color: #2774AE; }
-.alogo.umd        { color: #E03A3E; }
-.alogo.purdue     { color: #CEB888; }
-.alogo.rutgers    { color: #CC0033; }
+.college-logo {
+    height: 38px;
+    width: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+    transition: transform 0.25s ease;
+}
+
+.alumni-item:hover .college-logo {
+    transform: scale(1.1);
+}
+
+.college-name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a202c;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+}
 
 body {
     font-family: var(--font-body);
@@ -618,6 +631,49 @@ nav ul li a:focus {
     font-size: 0.85rem;
     color: var(--text-light);
     font-weight: 500;
+}
+
+.meeting-label {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary-mid);
+    background: rgba(27, 67, 50, 0.08);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.meeting-label.event {
+    background: rgba(217, 119, 6, 0.14);
+    color: #b45309;
+}
+
+.meeting-label.mandatory {
+    background: rgba(220, 38, 38, 0.14);
+    color: #b91c1c;
+    font-weight: 800;
+}
+
+.meeting-card.event-card {
+    border-color: rgba(217, 119, 6, 0.4);
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.meeting-card.event-card:hover {
+    border-color: #d97706;
+}
+
+.meeting-card.mandatory-card {
+    border-color: rgba(220, 38, 38, 0.45);
+    background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.meeting-card.mandatory-card:hover {
+    border-color: #dc2626;
 }
 
 
